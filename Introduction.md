@@ -50,10 +50,4 @@ There are instructions to do branching and function calls.
 
 
 
-
-
-
-
-
-
-* = feature in progress
+`*` = feature in progress
