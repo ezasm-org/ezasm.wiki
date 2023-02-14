@@ -42,13 +42,14 @@ In the case of a string literal `Hello, World!`, a block of memory of 14 `words`
 |  1  |  2  |  3  |  4  |  5  |  6  |  7  |  8  |  9  |  10 |  11 | 12  |  13 |  14 |
 | 'H' | 'e' | 'l' | 'l' | 'o' | ',' | ' ' | 'W' | 'o' | 'r' | 'l' | 'd' | '!' | '\0'|
 ```
-and the immediate value given to the program will be the address of the starting point of the string; in this scenario it would be wherever 'H' is stored in memory. Note that the 14th character of the string is allocated as a null byte (represented as '\0') which is just a byte full of zeroes.
+and the immediate value given to the program will be the `address` of the starting point of the string; in this scenario it would be wherever `'H'` is stored in memory. Note that the 14th character of the string is allocated as a null byte (represented as `'\0'`) which is just a byte full of zeroes.
 
 ## Address dereference
+Dereferencing is the operation performed by the `*` operator on pointers in the C and C++ programming languages. In the same way that one would use `*myIntPointer` to retrieve the value stored at the address inside `myIntPointer`, programmers can use `($register)` to find the value stored at that register (assuming that the address is valid). One can also use immediate offsets to shift the address being dereferenced:
 
+The call of `add $t5 1 8($sp)` add `8` to the address stored at `$sp` and then dereference then dereference the resulting address to get a value. The program will then add `1` to that value and store the result into `$t5`.
 
+Address dereferences can also be used as outputs:
 
-
-
-
+The call of `add ($sp) 3 7` will add the values `3` and `7` to get `10` and then store that value in the address pointed to by the `$sp` register.
 
