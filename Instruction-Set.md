@@ -9,7 +9,7 @@ There are instructions to do simple integer arithmetic. `add two inputs and stor
 
 Note*: A secondary set of instructions exist for doing such operations on floats. `addf, subf, mulf, divf, incf` and `decf` exist to do the basic arithmetic operations on inputs containing floats.
 
-Note 2*: Be careful when doing math with both integers and floats. Adding an int to a float will cause undefined behavior. Make sure you know what you're working with in each register. use `floor` to convert floats to ints and `intof` to do the opposite.
+Note 2*: Be careful when doing math with both integers and floats. Adding an int to a float will cause undefined behavior. Make sure you know what you're working with in each register. use `floor` to convert a float to an integer while discarding the decimal portion and `itof` (int-to-float) turn an integer into a float.
 
 ## Bitwise Instructions
 There are instructions to do simple bitwise arithmetic. `bitwise exclusive or`
@@ -50,9 +50,9 @@ There are instructions to do with conditional branches. `set if less than`
 Basic memory functionality. `alloc memory for a data structure`
 - `push input` : stores the given value onto the stack and then decrements (grows) the `stack pointer`
 - `pop  input` : retrieves a value from the stack and then increments (shrinks) the `stack pointer`
-- `load  output input`* : loads the value at the given address into the given output
-- `store output input`* : stores the value given at the output address
-- `alloc output input`* : allocates `input` bytes and returns a pointer to the allocation
+- `load  output input` : loads the value at the given address into the given output
+- `store output input` : stores the value given at the output address
+- `alloc output input` : allocates `input` bytes and returns a pointer to the allocation
 
 ## Terminal Instructions
 Terminal input and output. `read from and print to the terminal`
