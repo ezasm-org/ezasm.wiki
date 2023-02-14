@@ -29,3 +29,26 @@ Immediates can also be negative: `-10` is a valid immediate as well as `-0xFF` a
 
 You can also use immediate floating point values with the other features of immediates: `-10.3` is a valid floating point immediate, as well as `0x.d5` and `0b101.01`. It is important to note however that floating point and integer numbers cannot do arithmetic together normally. You will need to convert your floating point numbers to longs or your longs into floating point numbers to do arithmetic with them. This is because the two types of data are fundamentally stored differently in memory and interpreting float memory as an integer or vice versa will not give a meaningful number ([usually](https://www.youtube.com/watch?v=p8u_k2LIZyo)).
 
+## Character literals
+Character literals, a single character enclosed by single-quotes (e.g., `'c'`) are also an input method in EzASM. The character is converted into its ASCII equivalent value and is then used as an integer.
+
+The call of `add $t3 '0' 3` will add the number `3` to the value of the ASCII representation of `'0'`: `48` in decimal. This results in a value of `51` being stored into `$t3`. `51` when interpreted as ASCII represents the character `'3'`.
+
+## String literals*
+(This feature is not yet implemented.) String literals, any number of characters enclosed by double quotes (e.g., `"Hello, world!"`) are an (unimplemented) input method in EzASM. Upon paring the string, the language will allocate memory outside of the typical stack and heap space in which to store the array of characters representing the string. The value given to your program will be the `address` of this null-terminated string. 
+
+In the case of a string literal `Hello, World!`, a block of memory of 14 `words` will be allocated like the following:
+```
+|  1  |  2  |  3  |  4  |  5  |  6  |  7  |  8  |  9  |  10 |  11 | 12  |  13 |  14 |
+| 'H' | 'e' | 'l' | 'l' | 'o' | ',' | ' ' | 'W' | 'o' | 'r' | 'l' | 'd' | '!' | '\0'|
+```
+and the immediate value given to the program will be the address of the starting point of the string; in this scenario it would be wherever 'H' is stored in memory. Note that the 14th character of the string is allocated as a null byte (represented as '\0') which is just a byte full of zeroes.
+
+## Address dereference
+
+
+
+
+
+
+
