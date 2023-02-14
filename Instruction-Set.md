@@ -7,7 +7,7 @@ There are instructions to do simple integer arithmetic. `add two inputs and stor
 - `inc output input` : increment the value given by 1
 - `dec output input` : decrement the value given by 1
 
-Note*: A secondary set of instructions exist for doing such operations on floats. `addf, subf, mulf` and `divf` exist to do the basic arithmetic operations on inputs containing floats.
+Note*: A secondary set of instructions exist for doing such operations on floats. `addf, subf, mulf, divf, incf` and `decf` exist to do the basic arithmetic operations on inputs containing floats.
 
 ## Bitwise Instructions
 There are instructions to do simple bitwise arithmetic. `bitwise exclusive or`
