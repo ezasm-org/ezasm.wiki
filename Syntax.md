@@ -53,3 +53,15 @@ Address dereferences can also be used as outputs:
 
 The call of `add ($sp) 3 7` will add the values `3` and `7` to get `10` and then store that value in the address pointed to by the `$sp` register.
 
+## Labels
+Labels are a way to name a part of your code. A single line with an alphanumeric token ending with a colon (`:`) indicates a label. The line `function1:` does not cause any code to be executed itself, however it acts as a way for the program to be able to start executing code at that line.
+
+```
+function1:
+  add $t0 $t0 1
+  jump function1
+```
+The program above will act as an infinite loop: the first line `function1` is read as the label, the second line `add $t0 $t0 1` increments the value in `$t0` by 1, and then the third line jumps the program to the line following the label `function 1`. It does so by changing the `program counter` (the number stored in register `$pc`) to the line number of the label. This code upon execution will forever increment `$t0` by `1`.
+
+## Comments
+Comments are strings of characters in a source file which are not executed as code. Any character after a `#` delimeter on a line will be treated by the program as if it were not there. One can have entire lines as comments, for example `# this is a comment`, or have a comment after an instruction, for example `add $t0 $t0 3 # adds 3 to the vale of $t0`. Comments are a great way to document one's code so that, upon revisiting it, the programmer or their college can understand what is being done.
