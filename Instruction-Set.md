@@ -1,4 +1,4 @@
-## Arithmetic Instructions
+## (Arithmetic Instructions)[https://github.com/TrevorBrunette/EzASM/wiki/Arithmetic-Instructions]
 There are instructions to do simple integer arithmetic. `add two inputs and store them into an output`
 - `add output input1 input2`
 - `sub output input1 input2`
