@@ -1,0 +1,67 @@
+## Arithmetic Instructions
+There are instructions to do simple integer arithmetic. `add two inputs and store them into an output`
+- `add output input1 input2`
+- `sub output input1 input2`
+- `mul output input1 input2`
+- `div output input1 input2`
+- `inc output input` : increment the value given by 1
+- `dec output input` : decrement the value given by 1
+
+## Bitwise Instructions
+There are instructions to do simple bitwise arithmetic. `bitwise exclusive or`
+- `and output input1 input2`
+- `or  output input1 input2`
+- `xor output input1 input2`
+- `not output input1 input2`
+- `sll output input1 input2` : "shift left logical" instruction
+- `srl output input1 input2` : "shift right logical" instruction
+
+## Function Instructions
+There are instructions to do with function calls. `call function1`
+- `j    input` : jumps to the given `program counter`
+- `jump input` : jumps to the given `program counter`
+- `jal  input` : stores the current `return address` onto the stack and then jumps to the given `program counter`
+- `call input` : stores the current `return address` onto the stack and then jumps to the given `program counter`
+- `return` : returns to the currently stored `return address` and then pops the old `return address` off of the stack
+
+## Branching Instructions*
+There are instructions to do with conditional branches. `branch if less than`
+- `blt input1 input2 input3` : jumps to `input3` if `input1` is less than `input2`
+- `ble input1 input2 input3` : jumps to `input3` if `input1` is less than or equal to `input2`
+- `bgt input1 input2 input3` : jumps to `input3` if `input1` is greater than `input2`
+- `bge input1 input2 input3` : jumps to `input3` if `input1` is greater than or equal to `input2`
+- `beq input1 input2 input3` : jumps to `input3` if `input1` is equal to `input2`
+- `bne input1 input2 input3` : jumps to `input3` if `input1` is not equal to `input2`
+
+## Comparison Instructions*
+There are instructions to do with conditional branches. `set if less than`
+- `slt input1 input2 input3` : stores a `1` in `input1` if `input2` is less than `input3`, `0` otherwise
+- `sle input1 input2 input3` : stores a `1` in `input1` if `input2` is less than or equal to `input3`, `0` otherwise
+- `sgt input1 input2 input3` : stores a `1` in `input1` if `input2` is greater than `input3`, `0` otherwise
+- `sge input1 input2 input3` : stores a `1` in `input1` if `input2` is greater than or equal to `input3`, `0` otherwise
+- `seq input1 input2 input3` : stores a `1` in `input1` if `input2` is equal to `input3`, `0` otherwise
+- `sne input1 input2 input3` : stores a `1` in `input1` if `input2` is not equal to `input3`, `0` otherwise
+
+## Memory Instructions
+Basic memory functionality. `alloc memory for a data structure`
+- `push input` : stores the given value onto the stack and then decrements (grows) the `stack pointer`
+- `pop  input` : retrieves a value from the stack and then increments (shrinks) the `stack pointer`
+- `load  output input`* : loads the value at the given address into the given output
+- `store output input`* : stores the value given at the output address
+- `alloc output input`* : allocates `input` bytes and returns a pointer to the allocation
+
+## Terminal Instructions
+Terminal input and output. `read from and print to the terminal`
+- `printi input` : prints the given input to the terminal as an integer
+- `printf input` : prints the given input to the terminal as a float
+- `printc input` : prints the given input to the terminal as an ASCII character
+- `prints input1 input2` : prints up to `input2` characters of the given string address to the terminal until a null terminator is reached
+
+- `readi output` : reads the given input to the terminal as an integer
+- `readf output` : reads the given input to the terminal as a float
+- `readc output` : reads the given input to the terminal as an ASCII character
+- `reads input1 input2` : reads from the terminal a string of up to `input2` length into the address of `input1`
+- `readline input1 input2` : reads from the terminal a string of up to `input2` length into the address of `input1` until a newline character
+
+
+`*` = feature in progress
