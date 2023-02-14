@@ -1,0 +1,1 @@
+EzASM syntax is fairly straightforward.
