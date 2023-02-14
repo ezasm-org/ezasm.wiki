@@ -5,7 +5,7 @@ Built on Java 17, the language hosts its own text editor with syntax highlightin
 
 Information about the instruction set for the language can be found [here](https://github.com/TrevorBrunette/EzASM/wiki/Instruction-Set).
 
-Information about the syntax for the language can be found [here]().
+Information about the syntax for the language can be found [here](https://github.com/TrevorBrunette/EzASM/wiki/Syntax).
 
 
 ## Instructions
