@@ -1,13 +1,15 @@
-## [Arithmetic Instructions](https://github.com/TrevorBrunette/EzASM/wiki/Arithmetic-Instructions)
+## Arithmetic Instructions
 There are instructions to do simple integer arithmetic. `add two inputs and store them into an output`
 - `add output input1 input2`
 - `sub output input1 input2`
 - `mul output input1 input2`
 - `div output input1 input2`
-- `inc output input` : increment the value given by 1
-- `dec output input` : decrement the value given by 1
+- `inc inputOutput` : increment the value given by 1
+- `dec inputOutput` : decrement the value given by 1
 
 Note*: A secondary set of instructions exist for doing such operations on floats. `addf, subf, mulf, divf, incf` and `decf` exist to do the basic arithmetic operations on inputs containing floats.
+
+Note 2*: Be careful when doing math with both integers and floats. Adding an int to a float will cause undefined behavior. Make sure you know what you're working with in each register. use `floor` to convert floats to ints and `intof` to do the opposite.
 
 ## Bitwise Instructions
 There are instructions to do simple bitwise arithmetic. `bitwise exclusive or`
