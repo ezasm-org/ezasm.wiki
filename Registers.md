@@ -24,7 +24,7 @@ Another way to keep things clean, especially when collaborating on a project, is
 
 The float registers are the `f` registers `$ft0...$ft9` and `$fs0...$fs9`.
 
-The integer registers are the others `$t0...$t9` and `$s0...$s9`.
+The integer registers are the other normal registers `$t0...$t9` and `$s0...$s9`.
 
 ## The `$zero` Register
 `$zero` is a special register that stores a constant 0. There's no good reason to change it, so don't. That way, if you ever need to use the constant 0 but can't use an immediate, you can instead use `zero`.
