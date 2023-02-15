@@ -1,7 +1,7 @@
 In a register-based programming language, it is important to understand what each register is intended for.
 
 ## The Temporary and Saved Register Convention
-All registers in EzASM work the same, but when collaborating on a project, it is best to have a shared understanding about which register to use in any given circumstance. A great example of this is the distinction between temporary and saved registers. The basic idea is very simple: Saved registers are not changed when a function call happens, but a temporary register might be changed when a function call happens. 
+All registers in EzASM work the same, but when collaborating on a project, it is best to have a shared understanding about which register to use in any given circumstance. A great example of this is the distinction between temporary and saved registers. The basic idea is very simple: saved registers are not changed when a function call happens, but a temporary register might be changed when a function call happens. 
 
 Saved registers are the `s` registers `$s0...$s9` and `$fs0...$fs9`. 
 
@@ -10,17 +10,17 @@ Temporary registers are the `t` registers `$t0...$t9` and `$ft0...$ft9`.
 ### Example
 ```
 main:
-  add $t0 0 4 #load 4 into $t0
-  add $s0 0 4 #load 4 into $s0
+  add $t0 0 4 # load 4 into $t0
+  add $s0 0 4 # load 4 into $s0
 
   call someFunction
 
-  printi $t0 #could be 4, could be something else
-  printi $s0 #will be 4 unless someone violated the Temporary/Saved Register Convention
+  printi $t0 # could be 4, could be something else
+  printi $s0 # will be 4 unless someone violated the Temporary/Saved Register Convention
 ```
 
 ## Floating Point vs. Integer Registers
-Another way to keep things clean, especially when collaborating on a project, is to separate registers floats are stored in from registers integers are stored in. It's just like the Temporary/Saved Register convention but for floats vs integers. This is necessary because the way floats are stored is different from the way integers are stored, so doing math on both at the same time will usually render useless results.
+Another way to keep things clean, especially when collaborating on a project, is to separate registers so that floats are stored in different registers than integers are stored in. It's just like the temporary/saved Register convention but for floats vs integers. This is necessary because the way floats are represented as binary data is fundamentally different from the way integers are represented, so doing floating point arithmetic on an integer or vice versa will usually render useless results.
 
 The float registers are the `f` registers `$ft0...$ft9` and `$fs0...$fs9`.
 
@@ -30,23 +30,43 @@ The integer registers are the other normal registers `$t0...$t9` and `$s0...$s9`
 `$zero` is a special register that stores a constant 0. There's no good reason to change it, so don't. That way, if you ever need to use the constant 0 but can't use an immediate, you can instead use `zero`.
 
 ## The `$pc` Register
-`$pc` is another special register, it stands for **Program Counter**. The program counter tells the simulator (or a real machine for that matter) what instruction to run, and it is modified by the branch, jump, and function instructions. It is rarely, if ever, necessary to directly modify `$pc` and doing so carelessly will lead to unexpected program behavior.
+`$pc` is another special register, it stands for **Program Counter**. The program counter tells the simulator (or a real machine for that matter) what instruction is to be run. It is modified by any branch, jump, and function instruction calls. It is rarely, if ever, necessary to directly modify the `$pc` register and doing so carelessly will lead to unexpected program behavior. 
+
+The program counter automatically increased by `1` after the execution of every instruction -- indlucing branch instructions. This means that the in for instance a `jump` instruction, the program counter will be set to the line of the specified label and then increased by 1. The line declaring that label is not run again this way.
+
+When the program counter attempts to read a line of code directly after the last instruction, the program will exit normally because there are no longer instructions to execute. However, if the program counter is set to an invalid number, for instance `50` in a program which only has 30 instructions, the program will terminate in an error state.
 
 ## The `$sp` Register
-`$sp` is a special register used to manage the top of the stack. It is modified by `push` and `pop`. It is most often used to dereference the top of the stack.
+`$sp` is the **Stack Pointer**: a special register used to point to the current position of the stack. The stack is a programmer-controlled form of memory allocation. The stack "grows" downwards meaning that if you were to run `sub $sp $sp 8`, it would "grow" the stack by 8 bytes. The new location of the stack pointer has room to store 8 bytes of data. As a general rule, you should not access areas of the stack that your code did not allocate space for and you should always return the stack to its original state after your work is done. Every allocation to the stack (e.g., `sub $sp $sp 8`) must have an opposite deallocation (e.g., `add  $sp $sp 8`) when you are finished (before the end of the function). A failure to properly return the stack pointer register to the state in which it was passed to your code will cause undefined behaviour, especially in function calls.
+
+The stack pointer is often modified by the `push` and `pop` operations. These instructions allow for simpler access to data stored on the stack. The `push` instruction will decrease ("grow") the stack pointer by the number of bytes in a word (default 8 bytes) and write the given data to that new memory address. The `pop` instruction will read the data currently pointed to by the stack (often whatever was most recently `push`ed to it) and then increase ("shrink") the stack pointer by the number of bytes in a word (default 8 bytes).
+
+### Diagram
+
+Imagine the stack is in the following state of memory. The left column represents the address space and the right columns represent the data stored in that address at that offset byte. For instance, the byte data at `0x10_000F` would be `C` in hex or `1100` in binary. You can find that by looking for the stack address closest to but less than your target -- for `0x10_000F` it would be `0x10_0008` and looking at whichever offset which, when added to the stack address, sums to the target address. For this scenario, `0x10_000F` is `0x10_0008 + 0x7` so you would look at the row of `0x10_0008` and the column of `7` fo find the data stored in the target address.
+
+| stack address | 01 | 23 | 45 | 67 |
+|---------------|----|----|----|----|
+| 0x10_0000     | 00 | 00 | 00 | 00 |
+| 0x10_0008     | 00 | 00 | F0 | DC |
+| 0x10_0010     | FF | FF | FF | FF |
+
+Imagine the value stored in the stack pointer `$sp` is `0x10_0008` (underscore inserted for readability). That means that reading the value stored at this address (e.g., using `($sp)` as an input) would retrieve the data stored in offsets `0` to `7` of that row `0x10_0008`. The same applies for writing information to addresses. Subtracting `8` from the stack pointer would "grow" the stack such that the stack now is pointing at address `0x10_0000` and those corresponding bytes. Now, reading from the stack pointer would get the data from first row of the table and writing to the stack pointer would be writing to that newly allocated area. 
+
+It is important to note that any newly allocated space on the stack can contain **garbage data**, not just zeroes. Accessing the stack pointer with an offset of `8` (e.g., `8($sp)`) allows the program to access data at the address that the stack pointer just moved away from: `0x10_0008`. Offsets are simply added to the pointer given before operating at that address. In this way, the program can allocate space for however many variables it needs on the stack in one instruction, for instance using `sub $sp $sp 80` to allocate `80` bytes. Those new `80` bytes can now be accessed using offsets from `0($sp)` to read the nearest 8 bytes (note that the `0` outside of the parenthesis is not strictly necessary when no offset is needed) to `72($sp)` for the furthest 8 bytes. Reading into `80($sp)` would read starting at data outside of that initial allocation.  
 
 ### Example
 ```
-push 10 #$sp decreases by 8 (one word)
-printi ($sp) #prints 10
-pop $s0 #loads 10 into $s0 and increases $sp by 8 (one word)
+push 10 # decreases ("grows") $sp by 8 (8 bytes, one word), then sets the data at that address to `10` 
+printi ($sp) # dereferences the stack pointer to retrieve the value of `10`, then prints `10`
+pop $s0 # reads the value at the stack pointer `10`and stores it into $s0, then increases ("shrinks") $sp by 8 (8 bytes, one word)
 ```
 
 ## The `$ra` Register
 `$ra` is a special register used to manage the return address of any function call. If you nest function calls, `$ra` gets pushed to the stack and popped on the next return to allow nesting to return correctly. Like `$pc` it's probably best not to change it manually.
 
-## The `arg` Registers
-`$arg1`, `$arg2` and `$arg3` are the function argument registers. Used as input for functions. Write to them if you need to pass something to a function, just be careful not to lose any important data when making nested function calls.
+## The argument `a` Registers
+`$a0`, `$a1` and `$a2` are the function argument registers. Used as input for functions. Write to them if you need to pass something to a function, just be careful not to lose any important data when making nested function calls.
 
-## The `rx` Registers
-`$r1`, `$r2` and `$r3` are the function result registers. Write to them in a function if you want that function to return something.
+## The return `r` Registers
+`$r0`, `$r1` and `$r2` are the function result registers. Write to them in a function if you want that function to return something.
