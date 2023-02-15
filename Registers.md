@@ -20,7 +20,7 @@ main:
 ```
 
 ## Floating Point vs. Integer Registers
-Another way to keep things clean, especially when collaborating on a project, is to separate places floats are stored from places integers are stored. It's just like the Temporary/Saved Register convention but for floats vs integers.
+Another way to keep things clean, especially when collaborating on a project, is to separate registers floats are stored in from registers integers are stored in. It's just like the Temporary/Saved Register convention but for floats vs integers. This is necessary because the way floats are stored is different from the way integers are stored, so doing math on both at the same time will usually render useless results.
 
 The float registers are the `f` registers `$ft0...$ft9` and `$fs0...$fs9`.
 
