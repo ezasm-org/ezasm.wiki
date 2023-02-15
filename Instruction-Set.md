@@ -28,7 +28,7 @@ There are instructions to do with function calls. `call function1`
 - `call input` : stores the current `return address` onto the stack and then jumps to the given `program counter`
 - `return` : returns to the currently stored `return address` and then pops the old `return address` off of the stack
 
-## Branching Instructions*
+## Branching Instructions
 There are instructions to do with conditional branches. `branch if less than`
 - `blt input1 input2 input3` : jumps to `input3` if `input1` is less than `input2`
 - `ble input1 input2 input3` : jumps to `input3` if `input1` is less than or equal to `input2`
@@ -37,7 +37,7 @@ There are instructions to do with conditional branches. `branch if less than`
 - `beq input1 input2 input3` : jumps to `input3` if `input1` is equal to `input2`
 - `bne input1 input2 input3` : jumps to `input3` if `input1` is not equal to `input2`
 
-## Comparison Instructions*
+## Comparison Instructions
 There are instructions to do with conditional branches. `set if less than`
 - `slt input1 input2 input3` : stores a `1` in `input1` if `input2` is less than `input3`, `0` otherwise
 - `sle input1 input2 input3` : stores a `1` in `input1` if `input2` is less than or equal to `input3`, `0` otherwise
