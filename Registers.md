@@ -42,8 +42,11 @@ printi ($sp) #prints 10
 pop $s0 #loads 10 into $s0 and increases $sp by 8 (one word)
 ```
 
-### Explain `$ra`
+### The `$ra` Register
+`$ra` is a special register used to manage the return address of any function call. If you nest function calls, `$ra` gets pushed to the stack and popped on the next return to allow nesting to return correctly. Like `$pc` it's probably best not to change it manually.
 
-### Explain `$arg1` `$arg2` `$arg3` (should these be 0, 1, 2?)
+### The `arg` Registers
+`$arg1`, `$arg2` and `$arg3` are the function argument registers. Used as input for functions. Write to them if you need to pass something to a function, just be careful not to lose any important data when making nested function calls.
 
-### Explain `$r1` `$r2` `$r3`(should these be 0, 1, 2?)
+### The `rx` Registers
+`$r1`, `$r2` and `$r3` are the function result registers. Write to them in a function if you want that function to return something.
