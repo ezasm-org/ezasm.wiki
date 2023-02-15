@@ -19,13 +19,28 @@ main:
   printi $s0 #will be 4 unless someone violated the Temporary/Saved Register Convention
 ```
 
-### Explain difference between integer and floating point registers
+### Floating Point vs. Integer Registers
+Another way to keep things clean, especially when collaborating on a project, is to separate places floats are stored from places integers are stored. It's just like the Temporary/Saved Register convention but for floats vs integers.
 
-### Explain `$zero`
+The float registers are the `f` registers `$ft0...$ft9` and `$fs0...$fs9`.
 
-### Explain `$pc`
+The integer registers are the others `$t0...$t9` and `$s0...$s9`.
 
-### Explain `$sp`
+### The `$zero` Register
+`$zero` is a special register that stores a constant 0. There's no good reason to change it, so don't. That way, if you ever need to use the constant 0 but can't use an immediate, you can instead use `zero`.
+
+### The `$pc` Register
+`$pc` is another special register, it stands for **Program Counter**. The program counter tells the simulator (or a real machine for that matter) what instruction to run, and it is modified by the branch, jump, and function instructions. It is rarely, if ever, necessary to directly modify `$pc` and doing so carelessly will lead to unexpected program behavior.
+
+### The `$sp` Register
+`$sp` is a special register used to manage the top of the stack. It is modified by `push` and `pop`. It is most often used to dereference the top of the stack.
+
+#### Example
+```
+push 10 #$sp decreases by 8 (one word)
+printi ($sp) #prints 10
+pop $s0 #loads 10 into $s0 and increases $sp by 8 (one word)
+```
 
 ### Explain `$ra`
 
