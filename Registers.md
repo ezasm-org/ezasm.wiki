@@ -3,9 +3,9 @@ In a register-based programming language, it is important to understand what eac
 ## The Temporary and Saved Register Convention
 All registers in EzASM work the same, but when collaborating on a project, it is best to have a shared understanding about which register to use in any given circumstance. A great example of this is the distinction between temporary and saved registers. The basic idea is very simple: saved registers are not changed when a function call happens, but a temporary register might be changed when a function call happens. 
 
-Saved registers are the `s` registers `$s0...$s9` and `$fs0...$fs9`. 
+Saved registers are the `$s` registers `$s0 ... $s9` and `$fs0 ... $fs9`. 
 
-Temporary registers are the `t` registers `$t0...$t9` and `$ft0...$ft9`.
+Temporary registers are the `$t` registers `$t0 ... $t9` and `$ft0 ... $ft9`.
 
 ### Example
 ```
@@ -22,9 +22,9 @@ main:
 ## Floating Point vs. Integer Registers
 Another way to keep things clean, especially when collaborating on a project, is to separate registers so that floats are stored in different registers than integers are stored in. It's just like the temporary/saved Register convention but for floats vs integers. This is necessary because the way floats are represented as binary data is fundamentally different from the way integers are represented, so doing floating point arithmetic on an integer or vice versa will usually render useless results.
 
-The float registers are the `f` registers `$ft0...$ft9` and `$fs0...$fs9`.
+The float registers are the `$f` registers `$ft0 ... $ft9` and `$fs0 ... $fs9`.
 
-The integer registers are the other normal registers `$t0...$t9` and `$s0...$s9`.
+The integer registers are the other normal registers `$t0 ... $t9` and `$s0 ... $s9`.
 
 ## The `$zero` Register
 `$zero` is a special register that stores a constant 0. There's no good reason to change it, so don't. That way, if you ever need to use the constant 0 but can't use an immediate, you can instead use `zero`.
@@ -65,8 +65,8 @@ pop $s0 # reads the value at the stack pointer `10`and stores it into $s0, then 
 ## The `$ra` Register
 `$ra` is a special register used to manage the return address of any function call. If you nest function calls, `$ra` gets pushed to the stack and popped on the next return to allow nesting to return correctly. Like `$pc` it's probably best not to change it manually.
 
-## The argument `a` Registers
+## The argument `$a` Registers
 `$a0`, `$a1` and `$a2` are the function argument registers. Used as input for functions. Write to them if you need to pass something to a function, just be careful not to lose any important data when making nested function calls.
 
-## The return `r` Registers
+## The return `$r` Registers
 `$r0`, `$r1` and `$r2` are the function result registers. Write to them in a function if you want that function to return something.
