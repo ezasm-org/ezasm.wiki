@@ -7,9 +7,9 @@ There are instructions to do simple integer arithmetic. `add two inputs and stor
 - `inc inputOutput` : increment the value given by 1
 - `dec inputOutput` : decrement the value given by 1
 
-Note*: A secondary set of instructions exist for doing such operations on floats. `addf, subf, mulf, divf, incf` and `decf` exist to do the basic arithmetic operations on inputs containing floats.
+Note: A secondary set of instructions exist for doing such operations on floats. `addf, subf, mulf, divf, incf` and `decf` exist to do the basic arithmetic operations on inputs containing floats.
 
-Note 2*: Be careful when doing math with both integers and floats. Adding an int to a float will cause undefined behavior. Make sure you know what you're working with in each register. use `floor` to convert a float to an integer while discarding the decimal portion and `itof` (int-to-float) turn an integer into a float.
+Note 2: Be careful when doing math with both integers and floats. Adding an int to a float will cause undefined behavior. Make sure you know what you're working with in each register. use `ftoi` to convert a float to an integer while discarding the decimal portion and `itof` (int-to-float) turn an integer into a float.
 
 ## Bitwise Instructions
 There are instructions to do simple bitwise arithmetic. `bitwise exclusive or`
@@ -26,7 +26,8 @@ There are instructions to do with function calls. `call function1`
 - `jump input` : jumps to the given `program counter`
 - `jal  input` : stores the current `return address` onto the stack and then jumps to the given `program counter`
 - `call input` : stores the current `return address` onto the stack and then jumps to the given `program counter`
-- `return` : returns to the currently stored `return address` and then pops the old `return address` off of the stack
+- `return`     : returns to the currently stored `return address` and then pops the old `return address` off of the stack
+- `exit input` : stores the input to `$r0` and terminates the program
 
 ## Branching Instructions
 There are instructions to do with conditional branches. `branch if less than`
