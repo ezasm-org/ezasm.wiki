@@ -54,6 +54,7 @@ Basic memory functionality. `alloc memory for a data structure`
 - `load  output input` : loads the value at the given address into the given output
 - `store output input` : stores the value given at the output address
 - `alloc output input` : allocates `input` bytes and returns a pointer to the allocation
+- `move output input` : move the contents of `input` to `output`
 
 ## Terminal Instructions
 Terminal input and output. `read from and print to the terminal`
