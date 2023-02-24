@@ -67,4 +67,4 @@ Terminal input and output. `read from and print to the terminal`
 - `readf output` : reads the given input to the terminal as a float
 - `readc output` : reads the given input to the terminal as an ASCII character
 - `reads input1 input2` : reads from the terminal a string of up to `input2` length into the address of `input1`
-- `readline input1 input2` : reads from the terminal a string of up to `input2` length into the address of `input1` until a newline character
+- `readln input1 input2` : reads from the terminal a string of up to `input2` length into the address of `input1` until a newline character
