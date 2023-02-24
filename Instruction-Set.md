@@ -9,7 +9,7 @@ There are instructions to do simple integer arithmetic. `add two inputs and stor
 
 Note: A secondary set of instructions exist for doing such operations on floats. `addf, subf, mulf, divf, incf` and `decf` exist to do the basic arithmetic operations on inputs containing floats.
 
-Note 2: Be careful when doing math with both integers and floats. Adding an int to a float will cause undefined behavior. Make sure you know what you're working with in each register. use `ftoi` to convert a float to an integer while discarding the decimal portion and `itof` (int-to-float) turn an integer into a float.
+Note 2: Be careful when doing math with both integers and floats. Adding an int to a float will cause undefined behavior. Make sure you know what you're working with in each register. You can use `ftoi` (float-to-int) to convert a float to an integer while discarding the decimal portion and `itof` (int-to-float) turn an integer into a float.
 
 ## Bitwise Instructions
 There are instructions to do simple bitwise arithmetic. `bitwise exclusive or`
