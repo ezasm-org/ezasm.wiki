@@ -7,9 +7,4 @@ Information about the instruction set for the language can be found [here](https
 
 Information about the syntax for the language can be found [here](https://github.com/TrevorBrunette/EzASM/wiki/Syntax).
 
-
-## Instructions
-- [Instruction Set](https://github.com/TrevorBrunette/EzASM/wiki/Instruction-Set)
-- [Arithmetic Instructions](https://github.com/TrevorBrunette/EzASM/wiki/Arithmetic-Instructions)
-
-`*` = feature in progress
+## [Instruction Set](https://github.com/TrevorBrunette/EzASM/wiki/Instruction-Set)
