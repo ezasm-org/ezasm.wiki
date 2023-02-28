@@ -4,10 +4,11 @@ There are instructions to do simple integer arithmetic. `add two inputs and stor
 - `sub output input1 input2`
 - `mul output input1 input2`
 - `div output input1 input2`
+- `mod output input1 input2`
 - `inc inputOutput` : increment the value given by 1
 - `dec inputOutput` : decrement the value given by 1
 
-Note: A secondary set of instructions exist for doing such operations on floats. `addf, subf, mulf, divf, incf` and `decf` exist to do the basic arithmetic operations on inputs containing floats.
+Note: A secondary set of instructions exist for doing such operations on floats. `addf, subf, mulf, divf, modf, incf` and `decf` exist to do the basic arithmetic operations on inputs containing floats.
 
 Note 2: Be careful when doing math with both integers and floats. Adding an int to a float will cause undefined behavior. Make sure you know what you're working with in each register. You can use `ftoi` (float-to-int) to convert a float to an integer while discarding the decimal portion and `itof` (int-to-float) turn an integer into a float.
 
