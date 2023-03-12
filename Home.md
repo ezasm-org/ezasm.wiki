@@ -3,6 +3,6 @@ EzASM is an interpreted assembly-like language created for the purpose of instru
 
 Built on Java 17, the language hosts its own text editor with syntax highlighting, emulator, register view, and memory view* combined in a rich graphical user interface. There is also a windowless mode where the program will run headless and act like a typical interpreted program*.
 
-Information about the instruction set for the language can be found [here](https://github.com/TrevorBrunette/EzASM/wiki/Instruction-Set).
+Information about the instruction set for the language can be found [here](https://github.com/ezasm-org/EzASM/wiki/Instruction-Set).
 
-Information about the syntax for the language can be found [here](https://github.com/TrevorBrunette/EzASM/wiki/Syntax).
+Information about the syntax for the language can be found [here](https://github.com/ezasm-org/EzASM/wiki/Syntax).
