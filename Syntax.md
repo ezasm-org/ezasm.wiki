@@ -4,7 +4,7 @@ EzASM syntax is fairly straightforward. Every line will start with an `instructi
 - `instruction output input` for a unary operator
 - `instruction input-output` for certain unary operators
 
-A list of instructions and their arguments can be found by [following this link](https://github.com/TrevorBrunette/EzASM/wiki/Instruction-Set).
+A list of instructions and their arguments can be found by following [this link](https://github.com/ezasm-org/EzASM/wiki/Instruction-Set).
 
 ## Registers
 An `output` or `input` could be for example a `register`. Registers are fast and easy data storage for operating on data, however they are limited in quantity. There are 40 registers which are meant for your use of reading from and writing to:
