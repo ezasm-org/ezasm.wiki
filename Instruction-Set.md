@@ -63,9 +63,12 @@ Terminal input and output. `read from and print to the terminal`
 - `printf input` : prints the given input to the terminal as a float
 - `printc input` : prints the given input to the terminal as an ASCII character
 - `prints input1 input2` : prints up to `input2` characters of the given string address to the terminal until a null terminator is reached
+- `prints input1` : prints the given string address to the terminal until a null terminator is reached
 
 - `readi output` : reads the given input to the terminal as an integer
 - `readf output` : reads the given input to the terminal as a float
 - `readc output` : reads the given input to the terminal as an ASCII character
 - `reads input1 input2` : reads from the terminal a string of up to `input2` length into the address of `input1`
+- `reads input1` : reads from the terminal a string into the address of `input1`
 - `readln input1 input2` : reads from the terminal a string of up to `input2` length into the address of `input1` until a newline character
+- `readln input1` : reads from the terminal a string into the address of `input1` until a newline character
