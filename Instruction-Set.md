@@ -59,7 +59,7 @@ Basic memory functionality. `alloc memory for a data structure`
 - `alloc output input` : allocates `input` bytes and returns a pointer to the allocation
 - `move output input` : move the contents of `input` to `output`
 
-Note: Memory instructions will throw a SimulationAddressOutOfBoundsException when attempting to read or write to an address outside of the current address space.
+Note: Memory instructions will throw a SimulationAddressOutOfBoundsException when attempting to read or write to an address outside of the current address space. See: [Structure](https://github.com/ezasm-org/EzASM/wiki/Structure)
 
 ## Terminal Instructions
 Terminal input and output. `read from and print to the terminal`
