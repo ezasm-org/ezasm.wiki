@@ -30,6 +30,8 @@ There are instructions to do with function calls. `call function1`
 - `return`     : returns to the currently stored `return address` and then pops the old `return address` off of the stack
 - `exit input` : stores the input to `$r0` and terminates the program
 
+Note: Jump instructions will throw an InvalidProgramCounterException when attempting to jump to an address outside the current program's code.
+
 ## Branching Instructions
 There are instructions to do with conditional branches. `branch if less than`
 - `blt input1 input2 input3` : jumps to `input3` if `input1` is less than `input2`
