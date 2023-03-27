@@ -25,8 +25,8 @@ There are instructions to do simple bitwise arithmetic. `bitwise exclusive or`
 There are instructions to do with function calls. `call function1`
 - `j    input` : jumps to the given `program counter`
 - `jump input` : jumps to the given `program counter`
-- `jal  input` : stores the current `return address` onto the stack and then jumps to the given `program counter`
-- `call input` : stores the current `return address` onto the stack and then jumps to the given `program counter`
+- `jal  input` : stores the current `return address $ra` and `file identifier $fid` onto the stack and then jumps to the given `program counter`
+- `call input` : stores the current `return address$ra` and `file identifier $fid` onto the stack and then jumps to the given `program counter`
 - `return`     : returns to the currently stored `return address` and then pops the old `return address` off of the stack
 - `exit input` : stores the input to `$r0` and terminates the program
 
