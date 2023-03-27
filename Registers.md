@@ -29,10 +29,10 @@ The integer registers are the other normal registers `$t0 ... $t9` and `$s0 ... 
 ## The `$zero` Register
 `$zero` is a special register that stores a constant 0. There's no good reason to change it, so don't. That way, if you ever need to use the constant 0 but can't use an immediate, you can instead use `zero`.
 
-# The `$pid` Register
+## The `$pid` Register
 `$pid` represents the (P)rocess (ID)entifier of the program running. This is currently an unimplemented register with no uses, but it is intended to store a process ID for when process forking is implemented.  
 
-# The `$fid` Register
+## The `$fid` Register
 `$fid` represents the (F)ile (ID)entifier: the file from which code is currently running. The main file which the program begins in will have a value of `0` and all new files read by imports will have increasing corresponding `$fid` values. The `$fid` value is updated automatically when a `call`/`jal` is executed and is stored onto the stack alongside the return address.
 
 ## The `$pc` Register
