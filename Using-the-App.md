@@ -23,6 +23,9 @@ At the top of the main panel there is the toolbar, with buttons to control simul
 
 ## Launch options
 
+### Version
+Denoted with `-v` or `--version`, this option prints the program version and does not start the program.
+
 ### Memory Size
 Denoted with `-m` or `--memory`, this option allows you choose how much space the stack and heap each have.
 
