@@ -34,8 +34,8 @@ Character literals, a single character enclosed by single-quotes (e.g., `'c'`) a
 
 The call of `add $t3 '0' 3` will add the number `3` to the value of the ASCII representation of `'0'`: `48` in decimal. This results in a value of `51` being stored into `$t3`. `51` when interpreted as ASCII represents the character `'3'`.
 
-## String literals*
-(This feature is not yet implemented.) String literals, any number of characters enclosed by double quotes (e.g., `"Hello, world!"`) are an (unimplemented) input method in EzASM. Upon paring the string, the language will allocate memory outside of the typical stack and heap space in which to store the array of characters representing the string. The value given to your program will be the `address` of this null-terminated string. 
+## String literals
+String literals, any number of characters enclosed by double quotes (e.g., `"Hello, world!"`) are an input method in EzASM. Upon paring the string, the language will allocate memory outside of the typical stack and heap space in which to store the array of characters representing the string. The value given to your program will be the `address` of this null-terminated string. 
 
 In the case of a string literal `Hello, World!`, a block of memory of 14 `words` will be allocated like the following:
 ```
