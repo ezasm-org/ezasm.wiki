@@ -26,8 +26,10 @@ There are instructions to do with function calls. `call function1`
 - `j    input` : jumps to the given `program counter`
 - `jump input` : jumps to the given `program counter`
 - `jal  input` : stores the current `return address $ra` and `file identifier $fid` onto the stack and then jumps to the given `program counter`
+  - increments the stack pointer by `2 * word size`
 - `call input` : stores the current `return address$ra` and `file identifier $fid` onto the stack and then jumps to the given `program counter`
-- `return`     : returns to the currently stored `return address` and then pops the old `return address` off of the stack
+  - increments the stack pointer by `2 * word size`
+- `return`     : returns to the currently stored `return address`  and then pops the old `return address $ra` and `file identifier $fid` off of the stack
 - `exit input` : stores the input to `$r0` and terminates the program
 
 Note: Jump instructions will throw an InvalidProgramCounterException when attempting to jump to an address outside the current program's code.
