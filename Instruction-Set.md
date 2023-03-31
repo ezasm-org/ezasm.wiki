@@ -31,7 +31,7 @@ There are instructions to do with function calls. `call function1`
   - increments the stack pointer by `2 * word size`
 - `return`     : returns to the currently stored `return address`  and then pops the old `return address $ra` and `file identifier $fid` off of the stack
 - `exit input` : stores the input to `$r0` and terminates the program
-- `import string`: attempts to import the file at the given relative path
+- `import "relative/path/to/file"` : attempts to import code from the file at the given relative path
   - **labels within imported files can only be accessed using `call`/`jal`**
   - looks for a file using absolute path if running anonymously
   - produces an error if the file is unable to be read, contains invalid code, or contains a label which has already been defined
