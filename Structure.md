@@ -4,7 +4,7 @@ EzASM is a Register-based language which runs on a simulated CPU.
 4-byte words (32-bit) are used by default, however this can be configured to instead be 8-byte words (64-bit).
 
 ## Memory Space Diagram
-| 0x0 - 0x7_FFFF  | 0x8_0000 - 0xF_FFFF | 0x10_0000 -          |          - 0x10F_FFFF |
+| 0x0 - 0x3_FFFF  | 0x4_0000 - 0x7_FFFF | 0x8_0000 -          |          - 0x8F_FFFF |
 |-----------------|---------------------|:---------------------|----------------------:|
 | Reserved Memory | String Read-Only    | Initial Heap Pointer | Initial Stack Pointer |
 
