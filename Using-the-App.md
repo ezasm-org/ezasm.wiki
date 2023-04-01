@@ -30,7 +30,7 @@ Denoted with `-v` or `--version`, this option prints the program version and doe
 Denoted with `-m` or `--memory`, this option allows you choose how much space the stack and heap each have.
 
 ### Word Size
-Denoted with `-s` or `--word-size`, this option allows you to decide how many bytes are in a word. It is 8 by default.
+Denoted with `-s` or `--word-size`, this option allows you to decide how many bytes are in a word. The possible values are 4 and 8. It is 4 by default.
 
 ### Windowless
 Denoted with `-w` or `--windowless`, this option will launch the app in CLI mode. If you don't define a source file it will launch in CLI Interactive mode.
