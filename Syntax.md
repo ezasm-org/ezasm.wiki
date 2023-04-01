@@ -47,7 +47,7 @@ and the immediate value given to the program will be the `address` of the starti
 ## Address dereference
 Dereferencing is the operation performed by the `*` operator on pointers in the C and C++ programming languages. In the same way that one would use `*myIntPointer` to retrieve the value stored at the address inside `myIntPointer`, programmers can use `($register)` to find the value stored at that register (assuming that the address is valid). One can also use immediate offsets to shift the address being dereferenced:
 
-The call of `add $t5 1 8($sp)` add `8` to the address stored at `$sp` and then dereference the resulting address to get a value. The program will then add `1` to that value and store the result into `$t5`.
+The call of `add $t5 1 4($sp)` add `4` to the address stored at `$sp` and then dereference the resulting address to get a value. The program will then add `1` to that value and store the result into `$t5`.
 
 Address dereferences can also be used as outputs:
 
