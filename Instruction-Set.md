@@ -1,28 +1,50 @@
 ## Arithmetic Instructions
-There are instructions to do simple integer arithmetic. `add two inputs and store them into an output`
-- `add output input1 input2`
-- `sub output input1 input2`
-- `mul output input1 input2`
-- `div output input1 input2`
-- `mod output input1 input2`
-- `inc inputOutput` : increment the value given by 1
-- `dec inputOutput` : decrement the value given by 1
+There are instructions to do simple arithmetic.
+#### Over Integers:
+- `add output input1 input2`: add `input1` and `input2` and store result in `output`
+- `sub output input1 input2`: subtract `input2` from `input1` and store result in `output`
+- `mul output input1 input2`: multiply `input1` and `input2` and store result in `output`
+- `div output input1 input2`: divide `input1` by `input2` and store result in `output`
+- `mod output input1 input2`: store the remainder of dividing `input1` by `input2` in `output`
+- `inc input-output`: increment `input-output` by 1
+- `dec input-output`: decrement `input-output` by 1
 
-Note: A secondary set of instructions exist for doing such operations on floats. `addf, subf, mulf, divf, modf, incf` and `decf` exist to do the basic arithmetic operations on inputs containing floats.
+#### Over Floats:
+The operations over floats are much the same in terms of functionality:
+- `addf output input1 input2`
+- `subf output input1 input2`
+- `mulf output input1 input2`
+- `divf output input1 input2`
+- `modf output input1 input2`
+- `incf input-output`
+- `decf input-output`
 
-Note 2: Be careful when doing math with both integers and floats. Adding an int to a float will cause undefined behavior. Make sure you know what you're working with in each register. You can use `ftoi` (float-to-int) to convert a float to an integer while discarding the decimal portion and `itof` (int-to-float) turn an integer into a float.
+#### Conversion Instructions
+- `ftoi output input`: store the conversion of  `input` to an integer in `output`
+- `itof output input`: store the conversion of `input` to a float in `output`
+
+Note: Division by zero in float instructions will yield `NaN` if and only if the numerator is also zero.
+
+Using any of the integer instructions on floats, or any float instructions on integers will cause undefined behavior. When programming, pay special attention to keep track of what registers contain which types.
+
+Additionally, all non-conversion instructions listed in this section are guaranteed to produce a result in the same domain as their inputs when used as intended. This means that all operations over integers will produce an integer, and all operations over floats will produce a float.
+
 
 ## Bitwise Instructions
-There are instructions to do simple bitwise arithmetic. `bitwise exclusive or`
+There are instructions to do simple bitwise arithmetic. 
 - `and output input1 input2`
 - `or  output input1 input2`
 - `xor output input1 input2`
-- `not output input1 input2`
-- `sll output input1 input2` : "shift left logical" instruction
-- `srl output input1 input2` : "shift right logical" instruction
+- `not output input`
+- `sll output input1 shift` : "shift left logical" instruction
+- `srl output input1 shift` : "shift right logical" instruction
+- `sra output input1 shift` : "shift right arithmetic"
+instruction
+
+Note: for all of the shift instructions, there are safeguards in place to prevent improper usage. Any negative shift or shift greater than the word size will default to a result of 0. In the case of `sra`, these results will be sign-extended properly.
 
 ## Function Instructions
-There are instructions to do with function calls. `call function1`
+There are instructions to do with function calls.
 - `j    input` : jumps to the given `program counter`
 - `jump input` : jumps to the given `program counter`
 - `jal  input` : stores the current `return address $ra` and `file identifier $fid` onto the stack and then jumps to the given `program counter`
@@ -39,7 +61,7 @@ There are instructions to do with function calls. `call function1`
 Note: Jump instructions will throw an InvalidProgramCounterException when attempting to jump to an address outside the current program's code.
 
 ## Branching Instructions
-There are instructions to do with conditional branches. `branch if less than`
+There are instructions to do with conditional branches.
 - `blt input1 input2 input3` : jumps to `input3` if `input1` is less than `input2`
 - `ble input1 input2 input3` : jumps to `input3` if `input1` is less than or equal to `input2`
 - `bgt input1 input2 input3` : jumps to `input3` if `input1` is greater than `input2`
@@ -48,7 +70,7 @@ There are instructions to do with conditional branches. `branch if less than`
 - `bne input1 input2 input3` : jumps to `input3` if `input1` is not equal to `input2`
 
 ## Comparison Instructions
-There are instructions to do with conditional branches. `set if less than`
+There are instructions to do with conditional branches.
 - `slt input1 input2 input3` : stores a `1` in `input1` if `input2` is less than `input3`, `0` otherwise
 - `sle input1 input2 input3` : stores a `1` in `input1` if `input2` is less than or equal to `input3`, `0` otherwise
 - `sgt input1 input2 input3` : stores a `1` in `input1` if `input2` is greater than `input3`, `0` otherwise
@@ -57,7 +79,7 @@ There are instructions to do with conditional branches. `set if less than`
 - `sne input1 input2 input3` : stores a `1` in `input1` if `input2` is not equal to `input3`, `0` otherwise
 
 ## Memory Instructions
-Basic memory functionality. `alloc memory for a data structure`
+Basic memory functionality.
 - `push input` : stores the given value onto the stack and then decrements (grows) the `stack pointer`
 - `pop  input` : retrieves a value from the stack and then increments (shrinks) the `stack pointer`
 - `load  output input` : loads the value at the given address into the given output
@@ -68,7 +90,7 @@ Basic memory functionality. `alloc memory for a data structure`
 Note: Memory instructions will throw a SimulationAddressOutOfBoundsException when attempting to read or write to an address outside of the program's memory space. See: [Structure](https://github.com/ezasm-org/EzASM/wiki/Structure)
 
 ## Terminal Instructions
-Terminal input and output. `read from and print to the terminal`
+Terminal input and output.
 - `printi input` : prints the given input to the terminal as an integer
 - `printf input` : prints the given input to the terminal as a float
 - `printc input` : prints the given input to the terminal as an ASCII character

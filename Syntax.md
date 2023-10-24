@@ -1,8 +1,10 @@
 EzASM syntax is fairly straightforward. Every line will start with an `instruction` -- this will be what you are telling the program to do. The instruction is normally followed by an `output` type argument (if applicable) and then `input` argument type(s). Putting this together you will get something like the following:
 
 - `instruction output input1 input2` for a binary operator
-- `instruction output input` for a unary operator
+- `instruction output input` for most unary operators
 - `instruction input-output` for certain unary operators
+
+A good example of `input-output` types would be a register dereference (see [Address Dereference](#address-dereference) section).
 
 A list of instructions and their arguments can be found by following [this link](https://github.com/ezasm-org/EzASM/wiki/Instruction-Set).
 
