@@ -64,8 +64,8 @@ It is important to note that any newly allocated space on the stack can contain 
 ### Example
 ```
 push 13 # decreases ("grows") $sp by 4 (4 bytes, one word by default), then sets the data in that memory address to `13` 
-printi ($sp) # dereferences the stack pointer to retrieve the value of `10`, then prints `10`
-pop $s0 # reads the value at the stack pointer `10`and stores it into $s0, then increases ("shrinks") $sp by 4 (4 bytes, one word)
+printi ($sp) # dereferences the stack pointer to retrieve the value of `13`, then prints `13`
+pop $s0 # reads the value at the stack pointer `13` and stores it into $s0, then increases ("shrinks") $sp by 4 (4 bytes, one word)
 ```
 
 ## The `$ra` Register
