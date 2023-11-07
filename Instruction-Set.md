@@ -23,12 +23,15 @@ The operations over floats are much the same in terms of functionality:
 - `ftoi output input`: store the conversion of  `input` to an integer in `output`
 - `itof output input`: store the conversion of `input` to a float in `output`
 
-Note: Division by zero in float instructions will yield `NaN` if and only if the numerator is also zero.
+Note: Division by zero in float instructions will yield `NaN` if and only if the numerator is also zero. Otherwise, division by zero will result in an error.
 
 Using any of the integer instructions on floats, or any float instructions on integers will cause undefined behavior. When programming, pay special attention to keep track of what registers contain which types.
 
 Additionally, all non-conversion instructions listed in this section are guaranteed to produce a result in the same domain as their inputs when used as intended. This means that all operations over integers will produce an integer, and all operations over floats will produce a float.
 
+`ftoi` will result in an error if the input is NaN.
+
+The `LO` and `HI` registers are updated only during the usage of the mul instruction. `LO` will always store the same result as what is to be stored in `output`. On overflow, `HI` will store the most-significant half of the bits of the product, depending on the word size.
 
 ## Bitwise Instructions
 There are instructions to do simple bitwise arithmetic. 
