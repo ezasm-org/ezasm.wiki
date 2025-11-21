@@ -88,6 +88,8 @@ Basic memory functionality.
 - `load  output input` : loads the value at the given address into the given output
 - `store output input` : stores the value given at the output address
 - `alloc output input` : allocates `input` bytes and returns a pointer to the allocation
+- `malloc output input` : dynamically allocates `input` bytes and returns a pointer to the allocation
+- `free input` : free dynamically allocated memory (via `malloc`) without modifying `input`
 - `move output input` : move the contents of `input` to `output`
 
 Note: Memory instructions will throw a SimulationAddressOutOfBoundsException when attempting to read or write to an address outside of the program's memory space. See: [Structure](https://github.com/ezasm-org/EzASM/wiki/Structure)
